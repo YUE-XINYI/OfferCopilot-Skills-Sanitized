@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>编辑简历信息 - Resume Autofill</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <!-- 学位 datalist（全局复用） -->
+  <datalist id="degree-datalist">
+    <option value="本科">
+    <option value="硕士">
+    <option value="博士">
+    <option value="交换生">
+    <option value="专科">
+    <option value="高中">
+    <option value="其他">
+  </datalist>
+
+  <div class="layout">
+    <!-- 左侧 Tab 导航（可拖拽排序） -->
+    <nav class="sidebar">
+      <div class="sidebar-title">
+        📄 简历信息
+        <span class="opts-hint-wrap">
+          <span class="opts-hint-icon" tabindex="0">?</span>
+          <div class="opts-hint-popup">
+            <div>拖拽 ⠿ 调整模块/分类顺序</div>
+            <div>点击 👁 控制侧栏显示/隐藏</div>
+            <div>点击分类标题行展开/收起编辑</div>
+            <div>每个分类底部可添加自定义字段</div>
+          </div>
+        </span>
+      </div>
+      <ul class="tab-list">
+        <li class="tab-item active" data-tab="basic" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">👤 基本信息</span>
+        </li>
+        <li class="tab-item" data-tab="education" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">🎓 教育背景</span>
+        </li>
+        <li class="tab-item" data-tab="internship" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">💼 实习经历</span>
+        </li>
+        <li class="tab-item" data-tab="job" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">🎯 求职意向</span>
+        </li>
+        <li class="tab-item" data-tab="skills" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">🛠 技能</span>
+        </li>
+        <li class="tab-item" data-tab="awards" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">🏆 奖项荣誉</span>
+        </li>
+        <li class="tab-item" data-tab="projects" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">🚀 项目经历</span>
+        </li>
+        <li class="tab-item" data-tab="campus" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">🎓 校园经历</span>
+        </li>
+        <li class="tab-item" data-tab="custom" draggable="true">
+          <span class="drag-handle">⠿</span>
+          <span class="tab-item-label">✨ 自定义</span>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 右侧内容区 -->
+    <main class="main">
+      <!-- 顶部保存按钮 -->
+      <div class="top-bar">
+        <h1 class="page-title">编辑简历信息</h1>
+        <div class="save-area">
+          <span id="save-tip" class="save-tip hidden">✅ 保存成功</span>
+          <button id="btn-save" class="btn btn-primary">💾 保存所有修改</button>
+        </div>
+      </div>
+
+      <!-- Tab 内容 -->
+      <div class="tab-content">
+
+        <!-- 基本信息 -->
+        <section id="tab-basic" class="tab-panel active">
+          <div class="form-grid">
+            <div class="form-group" data-field-key="name">
+              <label>姓名</label>
+              <input type="text" id="basic-name" placeholder="中文姓名">
+            </div>
+            <div class="form-group" data-field-key="nameEn">
+              <label>姓名 <span class="lang-tag">EN</span></label>
+              <input type="text" id="basic-nameEn" placeholder="English Name">
+            </div>
+            <div class="form-group" data-field-key="phone">
+              <label>手机号（国内）</label>
+              <input type="tel" id="basic-phone" placeholder="13800000000">
+            </div>
+            <div class="form-group" data-field-key="phoneUS">
+              <label>手机号（美国）</label>
+              <input type="tel" id="basic-phoneUS" placeholder="+1 0000000000">
+            </div>
+            <div class="form-group" data-field-key="email">
+              <label>邮箱</label>
+              <input type="email" id="basic-email" placeholder="example@email.com">
+            </div>
+            <div class="form-group" data-field-key="wechat">
+              <label>微信</label>
+              <input type="text" id="basic-wechat" placeholder="微信号">
+            </div>
+            <div class="form-group" data-field-key="gender">
+              <label>性别</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="gender" value="男"> 男</label>
+                <label class="radio-label"><input type="radio" name="gender" value="女"> 女</label>
+              </div>
+            </div>
+            <div class="form-group" data-field-key="birth">
+              <label>出生年月</label>
+              <input type="text" id="basic-birth" placeholder="YYYY-MM">
+            </div>
+            <div class="form-group" data-field-key="currentCity">
+              <label>现居城市</label>
+              <input type="text" id="basic-currentCity" placeholder="上海">
+            </div>
+            <div class="form-group" data-field-key="currentCityEn">
+              <label>现居城市 <span class="lang-tag">EN</span></label>
+              <input type="text" id="basic-currentCityEn" placeholder="Los Angeles">
+            </div>
+            <div class="form-group" data-field-key="availableDate">
+              <label>最早到岗</label>
+              <input type="text" id="basic-availableDate" placeholder="YYYY-MM-DD">
+            </div>
+            <div class="form-group" data-field-key="idCard">
+              <label>身份证号</label>
+              <input type="text" id="basic-idCard" placeholder="请输入身份证号">
+            </div>
+            <div class="form-group" data-field-key="postcode">
+              <label>邮政编码</label>
+              <input type="text" id="basic-postcode" placeholder="000000">
+            </div>
+            <div class="form-group full-width" data-field-key="personalSite">
+              <label>个人网站</label>
+              <input type="text" id="basic-personalSite" placeholder="https://...">
+            </div>
+            <div class="form-group full-width" data-field-key="address">
+              <label>家庭住址</label>
+              <input type="text" id="basic-address" placeholder="请输入家庭住址">
+            </div>
+            <div class="form-group full-width" data-field-key="addressEn">
+              <label>家庭住址 <span class="lang-tag">EN</span></label>
+              <input type="text" id="basic-addressEn" placeholder="Address in English">
+            </div>
+          </div>
+          <div id="basic-extra-fields" class="extra-fields-list"></div>
+          <div class="extra-add-row">
+            <label class="extra-en-check">
+              <input type="checkbox" id="basic-extra-en-check" checked title="只影响下一次新增的自定义字段，不影响上方标准英文栏位"> 新增字段含英文
+            </label>
+            <button id="btn-add-basic-field" class="btn btn-add">+ 添加自定义字段</button>
+          </div>
+        </section>
+
+        <!-- 教育背景 -->
+        <section id="tab-education" class="tab-panel">
+          <div id="education-list" class="entry-list"></div>
+          <button id="btn-add-education" class="btn btn-add">+ 新增教育经历</button>
+        </section>
+
+        <!-- 实习经历 -->
+        <section id="tab-internship" class="tab-panel">
+          <div id="internship-list" class="entry-list"></div>
+          <button id="btn-add-internship" class="btn btn-add">+ 新增实习经历</button>
+        </section>
+
+        <!-- 求职意向 -->
+        <section id="tab-job" class="tab-panel">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>期望岗位</label>
+              <input type="text" id="job-position" placeholder="产品经理">
+            </div>
+            <div class="form-group">
+              <label>岗位 <span class="lang-tag">EN</span></label>
+              <input type="text" id="job-positionEn" placeholder="Product Manager">
+            </div>
+            <div class="form-group">
+              <label>实习类型</label>
+              <input type="text" id="job-type" placeholder="实习">
+            </div>
+            <div class="form-group">
+              <label>类型 <span class="lang-tag">EN</span></label>
+              <input type="text" id="job-typeEn" placeholder="Internship">
+            </div>
+            <div class="form-group">
+              <label>实习时长</label>
+              <input type="text" id="job-duration" placeholder="3个月以上">
+            </div>
+            <div class="form-group">
+              <label>期望薪资</label>
+              <input type="text" id="job-salary" placeholder="可面议">
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>期望城市 <span class="hint">（勾选后侧边栏可快速填入）</span></label>
+            <div id="job-cities-container" class="checkbox-grid"></div>
+            <div class="custom-option-row">
+              <input type="text" id="job-city-custom" placeholder="添加自定义城市">
+              <button class="btn btn-small" id="btn-add-city">添加</button>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>期望行业</label>
+            <div id="job-industry-container" class="checkbox-grid"></div>
+            <div class="custom-option-row">
+              <input type="text" id="job-industry-custom" placeholder="添加自定义行业">
+              <button class="btn btn-small" id="btn-add-industry">添加</button>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>自我介绍模板</label>
+            <textarea id="job-selfIntro" rows="3" placeholder="根据公司JD针对性填写，语言简洁有信息量..."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label>自我介绍 <span class="lang-tag">EN</span></label>
+            <textarea id="job-selfIntroEn" rows="3" placeholder="English self-introduction..."></textarea>
+          </div>
+        </section>
+
+        <!-- 技能 -->
+        <section id="tab-skills" class="tab-panel skills-panel">
+          <div class="form-group full-width">
+            <label>编程语言</label>
+            <div id="skills-languages-container" class="tag-container"></div>
+            <div class="tag-input-row">
+              <input type="text" id="skills-lang-input" placeholder="如：Python">
+              <button class="btn btn-small" id="btn-add-lang">添加</button>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>工具</label>
+            <div id="skills-tools-container" class="tag-container"></div>
+            <div class="tag-input-row">
+              <input type="text" id="skills-tool-input" placeholder="如：Figma">
+              <button class="btn btn-small" id="btn-add-tool">添加</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>英语水平</label>
+              <input type="text" id="skills-english" placeholder="熟练（CET-6）">
+            </div>
+            <div class="form-group">
+              <label>中文水平</label>
+              <input type="text" id="skills-chinese" placeholder="母语">
+            </div>
+          </div>
+        </section>
+
+        <!-- 奖项荣誉 -->
+        <section id="tab-awards" class="tab-panel">
+          <div id="awards-list" class="entry-list"></div>
+          <button id="btn-add-award" class="btn btn-add">+ 新增奖项</button>
+        </section>
+
+        <!-- 项目经历 -->
+        <section id="tab-projects" class="tab-panel">
+          <div id="projects-list" class="entry-list"></div>
+          <button id="btn-add-project" class="btn btn-add">+ 新增项目</button>
+        </section>
+
+        <!-- 校园经历 -->
+        <section id="tab-campus" class="tab-panel">
+          <div id="campus-list" class="entry-list"></div>
+          <button id="btn-add-campus" class="btn btn-add">+ 新增校园经历</button>
+        </section>
+
+        <!-- 自定义模块 -->
+        <section id="tab-custom" class="tab-panel">
+          <div id="custom-list" class="entry-list"></div>
+          <button id="btn-add-custom" class="btn btn-add">+ 新增自定义模块</button>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

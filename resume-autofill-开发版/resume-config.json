@@ -1,0 +1,17 @@
+{
+  "moduleOrder": [
+    "basic",
+    "education",
+    "internship",
+    "projects",
+    "awards",
+    "job",
+    "campus",
+    "skills",
+    "custom"
+  ],
+  "hiddenModules": [],
+  "hiddenFields": [],
+  "customCities": [],
+  "customIndustries": []
+}

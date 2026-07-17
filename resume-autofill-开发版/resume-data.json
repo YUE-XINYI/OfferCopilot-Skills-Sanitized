@@ -1,0 +1,51 @@
+{
+  "basic": {
+    "gender": "",
+    "name": "",
+    "nameEn": "",
+    "phone": "",
+    "phoneUS": "",
+    "email": "",
+    "wechat": "",
+    "birth": "",
+    "currentCity": "",
+    "currentCityEn": "",
+    "availableDate": "",
+    "idCard": "",
+    "postcode": "",
+    "personalSite": "",
+    "address": "",
+    "addressEn": "",
+    "preferCities": [],
+    "extraFields": []
+  },
+  "education": [],
+  "internship": [],
+  "projects": [],
+  "awards": [],
+  "campusActivities": [],
+  "jobTarget": {
+    "position": "",
+    "positionEn": "",
+    "type": "",
+    "typeEn": "",
+    "duration": "",
+    "salary": "",
+    "selfIntro": "",
+    "selfIntroEn": "",
+    "cities": [],
+    "industry": []
+  },
+  "skills": {
+    "languages": [],
+    "tools": [],
+    "english": "",
+    "chinese": "",
+    "englishScore": {
+      "toefl": "",
+      "gre": "",
+      "ielts": ""
+    }
+  },
+  "custom": []
+}

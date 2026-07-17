@@ -1,0 +1,10 @@
+.DS_Store
+
+# Local private resume data. Keep only sanitized examples in public commits.
+resume-data.local.json
+resume-config.local.json
+
+# Demo screenshots may contain personal resume/application data.
+offer-copilot-shot-*.png
+offer-copilot-demo-base.png
+

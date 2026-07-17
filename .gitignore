@@ -1,0 +1,16 @@
+.DS_Store
+**/.DS_Store
+
+# Local private resume data should never be committed.
+resume-autofill-开发版/resume-data.local.json
+resume-autofill-开发版/resume-config.local.json
+
+# Duplicate local copy. Publish resume-autofill-开发版/ instead.
+resume-autofill-share/
+
+# Generated or potentially private screenshots.
+resume-autofill-开发版/offer-copilot-shot-*.png
+resume-autofill-开发版/offer-copilot-demo-base.png
+
+# Local presentation build scratch files.
+resume-autofill-开发版/.frontend-slides/
