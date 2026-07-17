@@ -1,49 +1,174 @@
 # Offer Copilot Skills Sanitized
 
-这个目录包含两部分：
+Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个 Chrome 简历快速填写插件，以及 4 个可复用的求职自动化 Skill。
 
-- `resume-autofill-开发版/`：Chrome 侧边栏简历快速填写插件。
-- `find-jobs.md`、`record-job.md`、`job-preference.md`：求职自动化 Skill 示例。
+这个仓库适合用于：
 
-所有公开文件均为脱敏示例，不包含作者真实简历、投递记录、飞书 Base token 或字段 ID。
+- 在招聘网站填写简历时减少重复复制粘贴
+- 按个人偏好筛选合适岗位
+- 将岗位或投递进度写入飞书多维表格
+- 对面试录音或转录稿生成结构化复盘
 
-## Chrome 插件使用
+仓库中的配置均为公开示例，飞书 token、Base table id、文档 token 等均使用占位符。使用者需要按自己的飞书空间和求职偏好完成配置。
 
-1. 打开 `chrome://extensions/`。
-2. 开启「开发者模式」。
-3. 点击「加载已解压的扩展程序」。
-4. 选择 `resume-autofill-开发版/` 目录。
-5. 按插件 README 填写并替换本地 `resume-data.json`。
+## 目录结构
 
-注意：
-- 不要把填好真实信息的 `resume-data.json` 提交到公开仓库。
-- 如需公开发布，请确认 `resume-data.json` 仍为空模板。
-- `resume-autofill-开发版/sidepanel.html` 中的「使用说明 / 问卷反馈」链接是示例入口，发布前可替换为自己的公开文档或删除。
+```text
+.
+├── resume-autofill-开发版/   # Chrome 侧边栏简历快速填写插件
+├── find-jobs.md              # Skill：筛选招聘岗位
+├── record-job.md             # Skill：记录投递信息
+├── job-preference.md         # Skill 配置：求职偏好示例
+├── interview-review.md       # Skill：面试复盘
+└── README.md
+```
 
-## Skill 使用前配置
+## Chrome 插件：Resume Autofill
 
-### 1. 自定义偏好
+`resume-autofill-开发版/` 是一个本地 Chrome 扩展。它把结构化简历信息展示在浏览器侧边栏中，用户先点击招聘页面里的目标输入框，再点击侧边栏里的内容块，即可把内容填入表单。
 
-编辑 `job-preference.md`：
+### 功能
+
+- 侧边栏展示简历信息
+- 点击内容块填入当前输入框
+- 长按或右键复制文本
+- 支持中英文展示切换
+- 支持编辑页维护简历数据
+- 支持模块顺序、隐藏字段、隐藏模块等显示配置
+
+### 安装
+
+1. 下载或 clone 本仓库。
+2. 打开 Chrome，进入 `chrome://extensions/`。
+3. 开启右上角「开发者模式」。
+4. 点击「加载已解压的扩展程序」。
+5. 选择 `resume-autofill-开发版/` 目录。
+6. 工具栏出现 Resume Autofill 图标后，安装完成。
+
+### 首次配置
+
+方式一：通过编辑页配置
+
+1. 点击插件图标，打开侧边栏。
+2. 点击「编辑我的信息」。
+3. 填写基本信息、教育背景、实习经历、项目经历、奖项、求职意向和技能。
+4. 点击「保存所有修改」。
+5. 浏览器会下载新的 `resume-data.json` 和 `resume-config.json`。
+6. 用下载的新文件替换 `resume-autofill-开发版/` 目录中的同名文件。
+7. 回到 `chrome://extensions/`，点击本插件的刷新按钮。
+
+方式二：直接编辑 JSON
+
+- `resume-data.json`：简历内容。
+- `resume-config.json`：侧边栏显示配置。
+
+`resume-data.json` 主要字段：
+
+| 字段 | 用途 |
+|------|------|
+| `basic` | 姓名、手机、邮箱、城市、个人网站等基本信息 |
+| `education` | 教育背景数组 |
+| `internship` | 实习或工作经历数组 |
+| `projects` | 项目经历数组 |
+| `awards` | 奖项荣誉数组 |
+| `campusActivities` | 校园经历数组 |
+| `jobTarget` | 求职意向 |
+| `skills` | 语言、工具、英语成绩等技能 |
+| `custom` | 自定义模块 |
+
+### 使用方法
+
+1. 打开任意招聘页面。
+2. 点击要填写的输入框。
+3. 在侧边栏中点击对应内容块。
+4. 内容会填入当前输入框。
+5. 如果只想复制内容，长按或右键内容块即可。
+6. 使用「中 / EN」切换展示语言；英文为空时会自动回退到中文。
+
+## Skills
+
+仓库包含 4 个 Skill 示例。它们是 Markdown 形式的可执行工作流说明，可以复制到自己的 Codex / Agent skill 目录中使用，也可以作为自定义自动化流程的参考。
+
+### `job-preference.md`
+
+求职偏好配置文件，供岗位筛选类 Skill 读取。
+
+可配置内容：
 
 - 岗位优先级
 - 城市优先级
 - 实习类型要求
-- 目标公司与推荐岗位
+- 目标公司和推荐岗位清单
 
-这里的内容是示例配置，使用者应替换成自己的求职偏好。
+使用前建议先把其中的示例偏好替换成自己的真实求职目标。
 
-### 2. 替换飞书占位符
+### `find-jobs.md`
 
-在 `find-jobs.md` 和 `record-job.md` 中替换：
+用于浏览招聘网站并筛选岗位。
 
-- `<YOUR_BASE_TOKEN>`：飞书多维表格 app/base token。
-- `<YOUR_TABLE_ID>`：目标数据表 table id。
-- `<YOUR_LARK_HOST>`：飞书域名，例如 `feishu.cn` 或企业自定义域。
+主要流程：
 
-### 3. 准备飞书表字段
+1. 读取 `job-preference.md`。
+2. 打开公司招聘页面。
+3. 检查登录状态。
+4. 按关键词、城市、岗位类型筛选岗位。
+5. 输出岗位列表、JD 摘要和推荐理由。
+6. 用户确认后，可写入飞书多维表格。
 
-建议在飞书多维表格中准备以下字段：
+如果飞书占位符尚未替换，Skill 会先引导用户完成配置；用户也可以只筛选岗位，不写入飞书。
+
+### `record-job.md`
+
+用于把当前招聘页面或投递记录页的信息写入飞书多维表格。
+
+主要流程：
+
+1. 检查页面登录状态。
+2. 判断当前页面是岗位详情页、投递记录页还是无法识别页面。
+3. 提取公司、岗位、城市、状态、JD、链接等字段。
+4. 查询飞书表中是否已有相同记录。
+5. 新岗位则新增，重复岗位则更新状态和投递时间。
+
+### `interview-review.md`
+
+用于面试复盘。
+
+支持输入：
+
+- 面试录音文件
+- 已有文字转录稿
+- 可选的准备文档
+- 可选的简历或项目经历材料
+
+输出内容：
+
+- 整体评价
+- Q&A 拆分
+- 原版回答还原
+- 语气词密度标注
+- 好的地方
+- 问题分析
+- 改进后的答案
+- 反问环节分析
+- 准备文档对比
+- 本地 Markdown 或飞书文档
+
+## 飞书配置
+
+`find-jobs.md` 和 `record-job.md` 默认使用飞书多维表格作为岗位追踪表。`interview-review.md` 可选使用飞书文档和飞书 Base。
+
+使用飞书写入前，需要替换以下占位符：
+
+| 占位符 | 含义 |
+|--------|------|
+| `<YOUR_BASE_TOKEN>` | 飞书多维表格 app/base token |
+| `<YOUR_TABLE_ID>` | 目标数据表 table id |
+| `<YOUR_LARK_HOST>` | 飞书域名，例如 `feishu.cn` |
+| `<YOUR_REVIEW_DOC_FOLDER_TOKEN>` | 面试复盘文档保存位置，可选 |
+| `<YOUR_INTERVIEW_TRACKING_BASE_TOKEN>` | 面试追踪 Base token，可选 |
+| `<YOUR_INTERVIEW_TRACKING_TABLE_ID>` | 面试追踪表 table id，可选 |
+
+### 岗位追踪表字段建议
 
 | 字段名 | 建议类型 |
 |--------|---------|
@@ -61,23 +186,27 @@
 | 时间4-二面 | 日期 |
 | 备注 | 文本 |
 
-Skill 示例默认使用字段名写入，不依赖字段 ID。
+Skill 示例默认按字段名写入，不依赖字段 ID。
 
-### 4. 准备运行环境
+### 运行环境
 
-Skill 示例假设使用者具备：
+建议准备：
 
-- 可控制浏览器页面的工具，用于打开招聘页面、读取页面内容、检测登录状态。
-- 飞书 CLI 或等价 API 调用能力，用于写入多维表格。
-- 已完成飞书登录授权，并能以用户身份写入目标 Base。
+- 可控制浏览器页面的工具，用于打开招聘页面、读取页面内容和检测登录状态。
+- 飞书 CLI 或等价 API 调用能力。
+- 已完成飞书登录授权，并确认当前账号能读写目标 Base / 文档。
+- 如使用 `interview-review.md` 的录音转写能力，建议安装 `mlx-whisper` 或 `openai-whisper`。
 
-## 发布前检查
+## 推荐使用流程
 
-上传 GitHub 前建议检查：
+1. 安装 Resume Autofill 插件。
+2. 在插件中维护自己的结构化简历信息。
+3. 修改 `job-preference.md`，写入自己的岗位偏好。
+4. 配置飞书多维表格字段和 token。
+5. 使用 `find-jobs.md` 筛选岗位。
+6. 使用 `record-job.md` 记录投递进度。
+7. 面试后使用 `interview-review.md` 生成复盘文档。
 
-```bash
-rg -n "YOUR_BASE_TOKEN|YOUR_TABLE_ID|my.feishu.cn|手机号|身份证|真实投递|字段ID|fld" .
-```
+## License
 
-如果命中真实 token、真实链接或个人信息，应先替换为占位符。
-
+本仓库当前未指定开源协议。使用、分发或二次开发前，请根据你的发布目标补充合适的 License。
