@@ -104,29 +104,43 @@ Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个
 - `interview-review`：分析面试录音或转录稿，生成 Q&A 拆分、逐题分析和改进答案。
 - `find-jobs/references/job-preference.example.md`：公开的求职偏好模板，不是独立 Skill。
 
-### 使用 Codex 安装
+### 通过对话安装（Codex / Claude Code / OpenClaw）
 
-最简单的方式是把本仓库链接发给 Codex，并说明要安装的 Skill。例如：
+最简单的方式是把本仓库链接发给 Codex、Claude Code 或 OpenClaw，并说明要安装的 Skill。此方式要求当前会话可以访问 GitHub，并具有写入本地 Skill 目录或执行安装命令的权限。
+
+通用请求示例：
 
 ```text
 请从这个 GitHub 仓库安装 find-jobs、record-job 和 interview-review：
 https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized
-它们位于 skills/ 目录下。
+它们分别位于 skills/find-jobs、skills/record-job 和
+skills/interview-review。请使用当前平台的个人或全局 Skill 目录安装，
+完成后告诉我安装位置和验证结果。
 ```
 
-也可以只安装其中一个：
+如果希望明确指定平台，可以补充：
 
 ```text
-请从以下 GitHub 仓库安装 skills/find-jobs：
+Codex：请安装到 ~/.codex/skills/。
+Claude Code：请安装到 ~/.claude/skills/。
+OpenClaw：请使用 openclaw skills install 分别安装这三个目录；
+如需所有本地 agent 共用，请使用 --global。
+```
+
+也可以只安装其中一个，例如：
+
+```text
+请从下面的 GitHub 仓库安装 skills/find-jobs，并使用当前平台推荐的
+个人 Skill 目录：
 https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized
 ```
 
-安装完成后，在下一次对话中可直接描述任务，Codex 会根据 Skill 的描述自动选择；也可以明确写出 Skill 名称：
+如果平台无法直接完成安装，请使用后文对应平台的手动安装命令。安装完成后，可以直接描述任务，也可以明确调用 Skill：
 
 ```text
-使用 $find-jobs 帮我查看这家公司有哪些适合的岗位。
-使用 $record-job 记录我当前页面的投递信息。
-使用 $interview-review 帮我分析这份面试录音。
+Codex：使用 $find-jobs 帮我查看这家公司有哪些适合的岗位。
+Claude Code：使用 /find-jobs 帮我查看这家公司有哪些适合的岗位。
+OpenClaw：使用 /skill find-jobs 帮我查看这家公司有哪些适合的岗位。
 ```
 
 ### 手动安装到 Codex
@@ -177,7 +191,7 @@ openclaw skills list
 
 安装后建议先完成以下配置：
 
-- 编辑 `~/.codex/skills/find-jobs/references/job-preference.example.md`，换成自己的岗位、城市和公司偏好；也可以另建个人偏好文件，并在使用时把路径告诉 Codex。
+- 编辑已安装的 `find-jobs/references/job-preference.example.md`，换成自己的岗位、城市和公司偏好；也可以另建个人偏好文件，并在使用时把路径告诉当前 Agent。
 - 在需要写入飞书的 `SKILL.md` 中替换 `<YOUR_BASE_TOKEN>`、`<YOUR_TABLE_ID>` 等占位符。
 - 完成飞书授权，并确认当前账号有目标多维表格或文档的读写权限。
 
