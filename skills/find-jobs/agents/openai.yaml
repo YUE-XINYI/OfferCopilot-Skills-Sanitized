@@ -1,0 +1,4 @@
+interface:
+  display_name: "查找与筛选岗位"
+  short_description: "按求职偏好筛选招聘岗位并生成可记录的职位清单"
+  default_prompt: "使用 $find-jobs 帮我查找并筛选适合的招聘岗位。"

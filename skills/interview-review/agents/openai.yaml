@@ -1,0 +1,4 @@
+interface:
+  display_name: "面试复盘"
+  short_description: "分析面试录音或转录稿并生成结构化复盘文档"
+  default_prompt: "使用 $interview-review 帮我复盘这次面试。"

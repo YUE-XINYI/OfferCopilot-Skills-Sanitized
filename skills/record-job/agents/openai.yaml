@@ -1,0 +1,4 @@
+interface:
+  display_name: "记录投递信息"
+  short_description: "从招聘页面提取信息并记录或更新投递进度"
+  default_prompt: "使用 $record-job 帮我记录当前招聘页面的投递信息。"

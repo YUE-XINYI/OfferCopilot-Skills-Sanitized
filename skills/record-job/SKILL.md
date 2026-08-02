@@ -1,3 +1,8 @@
+---
+name: record-job
+description: 从招聘岗位详情页或投递记录页提取公司、岗位、城市、状态、JD 和链接，查重后在用户确认下写入或更新飞书多维表格。用户要求记录岗位、记录投递、更新投递进度或整理投递页面时使用。
+---
+
 <!--
   Offer Copilot Skill 示例（脱敏版）
   - 飞书 Base token / table id / 直达 URL 均使用占位符

@@ -1,6 +1,6 @@
 # Offer Copilot Skills Sanitized
 
-Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个 Chrome 简历快速填写插件，以及 4 个可复用的求职自动化 Skill。
+Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个 Chrome 简历快速填写扩展，以及 3 个可安装的求职自动化 Skill。
 
 这个仓库适合用于：
 
@@ -15,11 +15,19 @@ Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个
 
 ```text
 .
-├── resume-autofill-开发版/   # Chrome 侧边栏简历快速填写插件
-├── find-jobs.md              # Skill：筛选招聘岗位
-├── record-job.md             # Skill：记录投递信息
-├── job-preference.md         # Skill 配置：求职偏好示例
-├── interview-review.md       # Skill：面试复盘
+├── resume-autofill-开发版/       # Chrome 侧边栏简历快速填写扩展
+├── skills/
+│   ├── find-jobs/                # 查找与筛选岗位
+│   │   ├── SKILL.md
+│   │   ├── agents/openai.yaml
+│   │   └── references/
+│   │       └── job-preference.example.md
+│   ├── record-job/               # 记录或更新投递信息
+│   │   ├── SKILL.md
+│   │   └── agents/openai.yaml
+│   └── interview-review/         # 面试复盘
+│       ├── SKILL.md
+│       └── agents/openai.yaml
 └── README.md
 ```
 
@@ -36,13 +44,13 @@ Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个
 - 支持编辑页维护简历数据
 - 支持模块顺序、隐藏字段、隐藏模块等显示配置
 
-### 安装
+### 下载与安装
 
-1. 下载或 clone 本仓库。
+1. 点击仓库页面右上方绿色的 **Code**，选择 **Download ZIP**，然后解压；也可以使用 `git clone` 下载仓库。
 2. 打开 Chrome，进入 `chrome://extensions/`。
 3. 开启右上角「开发者模式」。
 4. 点击「加载已解压的扩展程序」。
-5. 选择 `resume-autofill-开发版/` 目录。
+5. 选择解压后的 `resume-autofill-开发版/` 目录。不要选择整个仓库目录。
 6. 工具栏出现 Resume Autofill 图标后，安装完成。
 
 ### 首次配置
@@ -87,75 +95,67 @@ Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个
 
 ## Skills
 
-仓库包含 4 个 Skill 示例。它们是 Markdown 形式的可执行工作流说明，可以复制到自己的 Codex / Agent skill 目录中使用，也可以作为自定义自动化流程的参考。
+仓库包含 3 个采用标准 `SKILL.md` 目录结构的 Skill。可安装到 Codex，也可作为兼容 Agent Skills 标准的自动化流程参考。
 
-### `job-preference.md`
+### 包含内容
 
-求职偏好配置文件，供岗位筛选类 Skill 读取。
+- `find-jobs`：浏览招聘网站，按偏好筛选岗位，并可在用户确认后写入飞书。
+- `record-job`：从岗位详情页或投递记录页提取信息，查重后新增或更新飞书记录。
+- `interview-review`：分析面试录音或转录稿，生成 Q&A 拆分、逐题分析和改进答案。
+- `find-jobs/references/job-preference.example.md`：公开的求职偏好模板，不是独立 Skill。
 
-可配置内容：
+### 使用 Codex 安装
 
-- 岗位优先级
-- 城市优先级
-- 实习类型要求
-- 目标公司和推荐岗位清单
+最简单的方式是把本仓库链接发给 Codex，并说明要安装的 Skill。例如：
 
-使用前建议先把其中的示例偏好替换成自己的真实求职目标。
+```text
+请从这个 GitHub 仓库安装 find-jobs、record-job 和 interview-review：
+https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized
+它们位于 skills/ 目录下。
+```
 
-### `find-jobs.md`
+也可以只安装其中一个：
 
-用于浏览招聘网站并筛选岗位。
+```text
+请从以下 GitHub 仓库安装 skills/find-jobs：
+https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized
+```
 
-主要流程：
+安装完成后，在下一次对话中可直接描述任务，Codex 会根据 Skill 的描述自动选择；也可以明确写出 Skill 名称：
 
-1. 读取 `job-preference.md`。
-2. 打开公司招聘页面。
-3. 检查登录状态。
-4. 按关键词、城市、岗位类型筛选岗位。
-5. 输出岗位列表、JD 摘要和推荐理由。
-6. 用户确认后，可写入飞书多维表格。
+```text
+使用 $find-jobs 帮我查看这家公司有哪些适合的岗位。
+使用 $record-job 记录我当前页面的投递信息。
+使用 $interview-review 帮我分析这份面试录音。
+```
 
-如果飞书占位符尚未替换，Skill 会先引导用户完成配置；用户也可以只筛选岗位，不写入飞书。
+### 手动安装到 Codex
 
-### `record-job.md`
+先下载仓库，然后将 `skills/` 下的 Skill 文件夹复制到 Codex 的个人 Skill 目录：
 
-用于把当前招聘页面或投递记录页的信息写入飞书多维表格。
+```bash
+git clone https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized.git
+mkdir -p ~/.codex/skills
+cp -R OfferCopilot-Skills-Sanitized/skills/find-jobs ~/.codex/skills/
+cp -R OfferCopilot-Skills-Sanitized/skills/record-job ~/.codex/skills/
+cp -R OfferCopilot-Skills-Sanitized/skills/interview-review ~/.codex/skills/
+```
 
-主要流程：
+重新打开 Codex 或开始下一次对话后即可使用。若目标目录中已经存在同名 Skill，请先备份个人配置，再决定覆盖或合并。
 
-1. 检查页面登录状态。
-2. 判断当前页面是岗位详情页、投递记录页还是无法识别页面。
-3. 提取公司、岗位、城市、状态、JD、链接等字段。
-4. 查询飞书表中是否已有相同记录。
-5. 新岗位则新增，重复岗位则更新状态和投递时间。
+### 个性化配置
 
-### `interview-review.md`
+安装后建议先完成以下配置：
 
-用于面试复盘。
+- 编辑 `~/.codex/skills/find-jobs/references/job-preference.example.md`，换成自己的岗位、城市和公司偏好；也可以另建个人偏好文件，并在使用时把路径告诉 Codex。
+- 在需要写入飞书的 `SKILL.md` 中替换 `<YOUR_BASE_TOKEN>`、`<YOUR_TABLE_ID>` 等占位符。
+- 完成飞书授权，并确认当前账号有目标多维表格或文档的读写权限。
 
-支持输入：
-
-- 面试录音文件
-- 已有文字转录稿
-- 可选的准备文档
-- 可选的简历或项目经历材料
-
-输出内容：
-
-- 整体评价
-- Q&A 拆分
-- 原版回答还原
-- 语气词密度标注
-- 好的地方
-- 问题分析
-- 改进后的答案
-- 反问环节分析
-- 准备文档对比
-- 本地 Markdown 或飞书文档
+如果不配置飞书，`find-jobs` 仍可用于筛选和展示岗位，`interview-review` 仍可生成本地 Markdown 文档；涉及远程写入的步骤会暂停并提示配置。
 
 ## 飞书配置
 
-`find-jobs.md` 和 `record-job.md` 默认使用飞书多维表格作为岗位追踪表。`interview-review.md` 可选使用飞书文档和飞书 Base。
+`skills/find-jobs/SKILL.md` 和 `skills/record-job/SKILL.md` 默认使用飞书多维表格作为岗位追踪表。`skills/interview-review/SKILL.md` 可选使用飞书文档和飞书 Base。
 
 使用飞书写入前，需要替换以下占位符：
 
@@ -195,17 +195,17 @@ Skill 示例默认按字段名写入，不依赖字段 ID。
 - 可控制浏览器页面的工具，用于打开招聘页面、读取页面内容和检测登录状态。
 - 飞书 CLI 或等价 API 调用能力。
 - 已完成飞书登录授权，并确认当前账号能读写目标 Base / 文档。
-- 如使用 `interview-review.md` 的录音转写能力，建议安装 `mlx-whisper` 或 `openai-whisper`。
+- 如使用 `interview-review` 的录音转写能力，建议安装 `mlx-whisper` 或 `openai-whisper`。
 
 ## 推荐使用流程
 
 1. 安装 Resume Autofill 插件。
 2. 在插件中维护自己的结构化简历信息。
-3. 修改 `job-preference.md`，写入自己的岗位偏好。
+3. 修改 `skills/find-jobs/references/job-preference.example.md`，写入自己的岗位偏好。
 4. 配置飞书多维表格字段和 token。
-5. 使用 `find-jobs.md` 筛选岗位。
-6. 使用 `record-job.md` 记录投递进度。
-7. 面试后使用 `interview-review.md` 生成复盘文档。
+5. 使用 `$find-jobs` 筛选岗位。
+6. 使用 `$record-job` 记录投递进度。
+7. 面试后使用 `$interview-review` 生成复盘文档。
 
 ## License
 
