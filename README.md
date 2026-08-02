@@ -145,7 +145,7 @@ OpenClaw：使用 /skill find-jobs 帮我查看这家公司有哪些适合的岗
 
 ### 手动安装到 Codex
 
-先下载仓库，然后将 `skills/` 下的 Skill 文件夹复制到 Codex 的个人 Skill 目录：
+打开终端，依次运行以下命令。第一条命令会自动把本仓库下载到电脑，无需提前在 GitHub 页面手动下载；后面的命令会创建 Codex 的个人 Skill 目录，并将三个 Skill 复制进去：
 
 ```bash
 git clone https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized.git
@@ -155,7 +155,7 @@ cp -R OfferCopilot-Skills-Sanitized/skills/record-job ~/.codex/skills/
 cp -R OfferCopilot-Skills-Sanitized/skills/interview-review ~/.codex/skills/
 ```
 
-重新打开 Codex 或开始下一次对话后即可使用。若目标目录中已经存在同名 Skill，请先备份个人配置，再决定覆盖或合并。
+全部命令执行完成后，重新打开 Codex 或开始下一次对话即可使用。若目标目录中已经存在同名 Skill，请先备份个人配置，再决定覆盖或合并。
 
 ### 安装到 Claude Code
 
