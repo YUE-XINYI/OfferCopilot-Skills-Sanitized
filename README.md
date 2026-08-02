@@ -95,7 +95,7 @@ Offer Copilot 是一组面向求职流程的自动化工具示例，包含一个
 
 ## Skills
 
-仓库包含 3 个采用标准 `SKILL.md` 目录结构的 Skill。可安装到 Codex，也可作为兼容 Agent Skills 标准的自动化流程参考。
+仓库包含 3 个采用标准 `SKILL.md` 目录结构的 Skill，可用于 Codex、Claude Code 和 OpenClaw。三个平台都能读取 Skill 的核心说明与配套资源；`agents/openai.yaml` 是 Codex 的界面元数据，Claude Code 和 OpenClaw 会忽略该文件，不影响使用。
 
 ### 包含内容
 
@@ -142,6 +142,36 @@ cp -R OfferCopilot-Skills-Sanitized/skills/interview-review ~/.codex/skills/
 ```
 
 重新打开 Codex 或开始下一次对话后即可使用。若目标目录中已经存在同名 Skill，请先备份个人配置，再决定覆盖或合并。
+
+### 安装到 Claude Code
+
+Claude Code 使用相同的 `SKILL.md` 结构。将 Skill 文件夹复制到个人目录后，可在所有项目中使用：
+
+```bash
+git clone https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized.git
+mkdir -p ~/.claude/skills
+cp -R OfferCopilot-Skills-Sanitized/skills/find-jobs ~/.claude/skills/
+cp -R OfferCopilot-Skills-Sanitized/skills/record-job ~/.claude/skills/
+cp -R OfferCopilot-Skills-Sanitized/skills/interview-review ~/.claude/skills/
+```
+
+Claude Code 可根据 `description` 自动调用，也可以使用 `/find-jobs`、`/record-job` 或 `/interview-review` 手动调用。若只想在当前项目使用，请复制到项目内的 `.claude/skills/`。
+
+### 安装到 OpenClaw
+
+OpenClaw 同样支持 Agent Skills 格式。下载仓库后，分别安装三个 Skill：
+
+```bash
+git clone https://github.com/YUE-XINYI/OfferCopilot-Skills-Sanitized.git
+openclaw skills install ./OfferCopilot-Skills-Sanitized/skills/find-jobs
+openclaw skills install ./OfferCopilot-Skills-Sanitized/skills/record-job
+openclaw skills install ./OfferCopilot-Skills-Sanitized/skills/interview-review
+openclaw skills list
+```
+
+以上命令默认安装到当前 OpenClaw workspace。需要让本机所有 OpenClaw agent 共用时，可在每条安装命令后添加 `--global`。安装后可直接描述任务，或使用 `/skill find-jobs` 等名称明确调用。
+
+> 兼容性说明：本仓库遵循的是 Skill 文件格式。实际执行网页浏览、飞书写入和录音转写时，对应平台仍需具备浏览器控制、飞书 CLI/API 和转写工具，并由使用者完成授权与占位符配置。
 
 ### 个性化配置
 
